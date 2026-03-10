@@ -24,10 +24,8 @@ import LocationPage from "./pages/LocationPage/LocationPage";
 // Component bảo vệ Route: Nếu chưa login thì đá về trang Login ngay
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
-
-  if (loading) return null; // Hoặc một cái Loading Spinner
+  if (loading) return <div>Đang tải...</div>;
   if (!user) return <Navigate to="/login" replace />;
-
   return children;
 };
 
